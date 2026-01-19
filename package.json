@@ -1,0 +1,19 @@
+{
+  "name": "pocketbase-angular-slides",
+  "version": "1.0.0",
+  "description": "Workshop slides for PocketBase and Angular",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^0.49.0",
+    "@slidev/theme-default": "*",
+    "@slidev/theme-seriph": "*"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "^1.1.0"
+  }
+}
