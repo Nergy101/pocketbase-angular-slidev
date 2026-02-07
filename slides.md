@@ -15,6 +15,7 @@ mdc: true
 ---
 
 # PocketBase Workshop
+
 ## Build a Notes App Together
 
 Follow along and build a working app in real-time!
@@ -47,11 +48,34 @@ layout: default
 
 </div>
 
-<div class="mt-8 text-center">
+<div class="mt-2 text-center">
 
-<a href="https://pocketbase.io/demo/" target="_blank" class="text-blue-400 hover:underline">
-  Check out the PocketBase Demo →
+<a href="https://pocketbase.io/" target="_blank" class="text-blue-400 hover:underline">
+  PocketBase Website →
 </a>
+<br>
+<a href="https://pocketbase.io/demo/" target="_blank" class="text-blue-400 hover:underline">
+ PocketBase Demo →
+</a>
+
+</div>
+
+---
+layout: default
+---
+
+# Other BaaS Offerings
+
+<div class="space-y-6 text-left">
+
+PocketBase isn't the only Backend-as-a-Service option. You might also consider:
+
+- **Supabase** – PostgreSQL-based, open source, real-time & auth
+- **Firebase** – Google's platform (Firestore, Auth, Hosting, etc.)
+- **Appwrite** – Self-hosted, open source BaaS
+- **Parse** – Open source backend (self-host or Parse Server)
+- **AWS Amplify** – AWS-backed, GraphQL/REST, auth & storage
+- **And more** – Nhost, Hasura, Back4App, etc.
 
 </div>
 
@@ -65,7 +89,7 @@ layout: two-cols
 
 ## Key Advantages
 
-✅ **Great JavaScript SDK** - Seamless integration
+✅ **Great SDKs** - JS/Dart seamless integration
 
 ✅ **Active development** - Responsive community on GitHub
 
@@ -73,31 +97,11 @@ layout: two-cols
 
 ✅ **Simple table management** - Intuitive UI
 
-✅ **Custom endpoints** - JavaScript functions
-
-✅ **Event hooks** - beforeCreate, afterUpdate, etc.
+✅ **Extensible** - Add custom endpoints and hooks
 
 ✅ **Real-time subscriptions** - Built-in live updates
 
-✅ **Easy to host** - Self-host through Docker or PocketHost
-
-✅ **Completely FREE** 🎉
-
-</div>
-
-::right::
-
-<div class="space-y-4 text-left mt-12">
-
-## Developer Experience
-
-- **Great documentation** 📚
-- **Intuitive admin UI**
-- **Relational fields** (1-1, 1-n, n-1)
-- **File storage**
-- **Rich text editor**
-- **Email fields**
-- **SQLite** - Easy to backup/move
+✅ **Easy to self-host** - Self-host directly or through Docker
 
 </div>
 
@@ -127,15 +131,13 @@ layout: default
 
 ## Limitations
 
-⚠️ **No database migrations**
-- Manual schema updates required
-- Data transformations can be difficult
-
 ⚠️ **Custom query language**
+
 - Limited compared to SQL
-- Complex queries may not be possible
+- Complex queries may require n+1 queries
 
 ⚠️ **File storage**
+
 - Limited to host storage specs
 - Only S3-compatible storage integration
 
@@ -155,17 +157,14 @@ layout: two-cols
 
 1. **Create a collection** - Name it (e.g., `notes`)
 2. **Add fields** - Text, Number, Relation, File, etc.
-3. **Set rules** - Who can read/write (API Rules tab)
+3. **Set row-level rules** - Who can read/write/delete
 
 ## Fields
 
-- **Text** - Simple text input
-- **Number** - Numeric values
-- **Relation** - Link to other collections (1-1, 1-n, n-1)
-- **File** - File uploads
-- **Editor** - Rich text
-- **Email** - Email validation
 - **Auto fields** - `id`, `created`, `updated`
+- **Relation** - Link to other collections (1-1, 1-n, n-1)
+- **Editor** - Rich text
+- The usual text, number, email, regex-based validation, etc.
 
 </div>
 
@@ -176,11 +175,13 @@ layout: two-cols
 ## Rules
 
 Control access with expressions like:
+
 ```
 @request.auth.id != "" && user = @request.auth.id
 ```
 
 This ensures:
+
 - ✅ User must be authenticated
 - ✅ User can only access their own data
 - ✅ Secure by default
@@ -193,23 +194,37 @@ layout: default
 
 # Users in PocketBase
 
-<div class="grid grid-cols-2 gap-6">
+<div class="text-center text-slate-400 text-sm mb-4">Two distinct roles — one account is one or the other</div>
 
-<div>
+<div class="max-w-xl mx-auto">
 
-## SuperUsers (Admins)
+<div class="p-6 rounded-2xl border-2 border-indigo-500 bg-indigo-500/10 text-left">
+
+### SuperUsers (Admins)
 
 - **Full access** to admin dashboard
-- Can manage collections, fields, rules
-- Can view/edit all data
+- Manage collections, fields, rules
+- View/edit all data
 - Created during initial setup
-- Used for administration only
+- Administration only
 
 </div>
 
-<div>
+</div>
 
-## Normal Users
+---
+layout: default
+---
+
+# Users in PocketBase
+
+<div class="text-center text-slate-400 text-sm mb-4">Two distinct roles — one account is one or the other</div>
+
+<div class="max-w-xl mx-auto">
+
+<div class="p-6 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-left">
+
+### Normal Users
 
 - **Regular app users**
 - Created through API or dashboard
@@ -221,44 +236,12 @@ layout: default
 
 </div>
 
-<div class="mt-8 p-4 bg-indigo-900 rounded flex gap-3">
+<div class="mt-6 p-4 bg-indigo-900 rounded flex gap-3">
 
 <div>💡</div>
 <div>
 <strong>Important:</strong> SuperUsers are for admin tasks.<br>
 Your app uses normal users with API Rules to control access
-</div>
-
-</div>
-
----
-layout: default
----
-
-# OAuth Integrations
-
-<div class="space-y-4 text-left">
-
-## Easy OAuth Setup
-
-PocketBase makes OAuth configuration simple with built-in support for:
-
-- ✅ **Google** - Google Sign-In
-- ✅ **GitHub** - GitHub OAuth
-- ✅ **Microsoft** - Microsoft/Azure AD
-- ✅ **Facebook** - Facebook Login
-- ✅ **Discord** - Discord OAuth
-- ✅ **Twitter** - Twitter OAuth
-- ✅ **And more...**
-
-</div>
-
-<div class="mt-6 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>
-<strong>No more wrestling with cryptic OAuth setups</strong><br>
-Just configure in the dashboard and you're ready to go
 </div>
 
 </div>
@@ -287,18 +270,18 @@ A web application where users can:
 <div class="p-4 bg-gray-800 rounded">
 
 ### Frontend
+
 - Your choice: **Angular**, **React**, **Vue**, or **Svelte**
 - Simple UI to manage notes
-- Real-time updates
+- **JS SDK** for interacting with the backend
 
 </div>
 
 <div class="p-4 bg-gray-800 rounded">
 
 ### Backend
-- **PocketBase** for data storage
-- **PocketHost** for free hosting
-- REST API + Real-time subscriptions
+
+- **PocketBase** of course
 
 </div>
 
@@ -308,116 +291,37 @@ A web application where users can:
 layout: default
 ---
 
-# Workshop Structure
+# Step 1: Set Up PocketBase Locally
 
 <div class="space-y-4 text-left">
 
-1. **Set up PocketBase** on PocketHost (5 minutes)
+## 1. Download PocketBase
 
-2. **Create the Notes collection** in PocketBase dashboard
-
-3. **Configure collection rules** (who can read/write)
-
-4. **Set up your frontend project** (Angular/React/Vue/etc)
-
-5. **Install PocketBase SDK** and connect to your instance
-
-6. **Create helper methods** for CRUD operations
-
-7. **Build the UI** to create, read, update, and delete notes
+Download the right executable for your OS from the [PocketBase releases](https://github.com/pocketbase/pocketbase/releases/tag/v0.36.2) page.
 
 </div>
 
-<div class="mt-8 p-4 bg-indigo-900 rounded flex gap-3 justify-center">
+<div class="space-y-4 text-left mt-6">
 
-<div>💡</div>
-<div>We'll go step by step - follow along at your own pace</div>
+## 2. Make it executable (macOS / Linux)
 
-</div>
+```bash
+chmod +x pocketbase
+```
 
----
-layout: two-cols
----
-
-# Step 1: Set Up PocketBase on PocketHost
-
-<div class="space-y-4 text-left">
-
-## Quick Setup (2 minutes)
-
-1. Go to **[pockethost.io](https://pockethost.io/)**
-
-2. Click **"Get Started"** or **"Sign Up"**
-
-3. Create a free account (no credit card required)
-
-4. Click **"Create Instance"**
-
-5. Choose a name for your instance (e.g., `my-notes-app`)
-
-6. Wait ~30 seconds for your instance to be created
+**Windows:** Run your terminal as Administrator (or use WSL).
 
 </div>
 
-::right::
+<div class="space-y-4 text-left mt-6">
 
-<div class="space-y-4 text-left mt-12">
+## 3. Start PocketBase and open the dashboard
 
-7. **Copy your instance URL** - you'll need this!
+```bash
+./pocketbase serve
+```
 
-   ```
-   https://your-instance.pockethost.io
-   ```
-
-<div class="mt-6 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>Keep your instance URL handy - we'll use it throughout the workshop</div>
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 1: Access Your PocketBase Dashboard
-
-<div class="space-y-6 text-left">
-
-## Open the Admin Dashboard
-
-1. Click on your instance in PocketHost
-
-2. Click **"Open Admin UI"** button
-
-3. **Login with your PocketHost account:**
-   - Use the same email and password you used to sign up for PocketHost
-   - Your admin login is the same as your PocketHost account
-
-4. You'll be taken directly to the PocketBase dashboard!
-
-</div>
-
-<div class="mt-6 grid grid-cols-2 gap-4">
-
-<div class="p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>Bookmark your admin dashboard URL - you'll use it to manage your data</div>
-
-</div>
-
-<div class="p-4 bg-green-900 rounded flex gap-3">
-
-<div>✅</div>
-<div>
-<strong>Note:</strong> When using PocketHost, your admin credentials are the same as your PocketHost account.<br>
-No separate setup needed!
-</div>
-
-</div>
+Then open **http://127.0.0.1:8090/_/** in your browser. On first visit, create your admin account (email + password). You're then in the PocketBase dashboard.
 
 </div>
 
@@ -460,9 +364,11 @@ layout: two-cols
 ## Add These Fields (click "New Field" for each):
 
 <strong>1. Title Field</strong>
+
 - Name: `title` | Type: `Text` | Required: ✅ | Max: `200`
 
 <strong>2. Content Field</strong>
+
 - Name: `content` | Type: `Text` (or `Editor`) | Required: ✅
 
 </div>
@@ -472,6 +378,7 @@ layout: two-cols
 <div class="space-y-3 text-left text-sm mt-12">
 
 <strong>3. User Field (Relation)</strong>
+
 - Name: `user` | Type: `Relation`
 - Collection: `users` | Relation: `Many to one` | Required: ✅
 
@@ -503,6 +410,7 @@ In your `notes` collection, click on the **"API Rules"** tab.
 ```
 
 <strong>Apply this rule to all 5 fields:</strong>
+
 - List/Search Rule
 - View Rule
 - Create Rule
@@ -534,6 +442,7 @@ layout: default
 - `user = @request.auth.id` - The note's user field must match the logged-in user
 
 This ensures:
+
 - ✅ User must be authenticated
 - ✅ User can only access their own notes
 - ✅ Secure by default
@@ -551,93 +460,13 @@ This ensures:
 layout: default
 ---
 
-# Step 4: Set Up Your Frontend Project
-
-<div class="text-center mb-8">
-
-## Pick your Poison🧪
-
-</div>
-
-<div class="grid grid-cols-2 gap-4 mt-12">
-
-<div class="p-4 bg-gray-800 rounded text-left">
-
-### Angular
-```bash
-npx @angular/cli new notes-app
-cd notes-app
-npm install pocketbase
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left">
-
-### React
-```bash
-npx create-react-app notes-app
-cd notes-app
-npm install pocketbase
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left">
-
-### Vue
-```bash
-npx create-vue@latest notes-app
-cd notes-app
-npm install
-npm install pocketbase
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left">
-
-### Svelte
-```bash
-npx create-svelte@latest notes-app
-cd notes-app
-npm install
-npm install pocketbase
-```
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 4: Create Environment Config
+# Step 4: Download the repo
 
 <div class="space-y-4 text-left">
 
-## Create a config file with your PocketBase URL
-
-### Angular: `src/environments/environment.ts`
-```typescript
-export const environment = {
-  production: false,
-  pocketbaseUrl: 'https://your-instance.pockethost.io'
-};
-```
-
-### React/Vue/Svelte: `.env` file
-```bash
-VITE_POCKETBASE_URL=https://your-instance.pockethost.io
-```
-
-<div class="mt-4 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div><strong>Replace</strong> `your-instance.pockethost.io` with your actual PocketHost URL</div>
-
-</div>
+Download the workshop repo:
+<br>
+**[https://github.com/Nergy101/pocketbase-forum-workshop]**
 
 </div>
 
@@ -645,31 +474,18 @@ VITE_POCKETBASE_URL=https://your-instance.pockethost.io
 layout: default
 ---
 
-# Step 5: Initialize PocketBase Client
+# What's in the repo
 
 <div class="space-y-4 text-left">
 
-## Create a PocketBase Service/Module
+The repo contains **four frontend framework examples** — pick one and follow along:
 
-### Create `src/services/pocketbase.ts`
+- **Angular**
+- **React**
+- **Vue**
+- **Svelte**
 
-```typescript
-import PocketBase from 'pocketbase';
-
-// For Angular:
-import { environment } from './environment';
-export const pb = new PocketBase(environment.pocketbaseUrl);
-
-// For React/Vue/Svelte:
-export const pb = new PocketBase(import.meta.env.VITE_POCKETBASE_URL);
-```
-
-</div>
-
-<div class="mt-6 p-4 bg-green-900 rounded flex gap-3">
-
-<div>✅</div>
-<div>Your PocketBase client is ready to use!</div>
+Each demo is a complete notes app wired to PocketBase; the same patterns apply across frameworks.
 
 </div>
 
@@ -677,24 +493,19 @@ export const pb = new PocketBase(import.meta.env.VITE_POCKETBASE_URL);
 layout: default
 ---
 
-# Step 5: Base Record Model
+# Step 5: The demos use a PocketBase Service
 
 <div class="space-y-4 text-left">
 
-## PocketBase Base Fields
+Each demo uses a **PocketBase Service** that wraps the PocketBase client. The service simply exposes these **five methods**:
 
-Every PocketBase record has these **default fields**:
+- **getAll** — fetch a full list of records (with optional sort, filter, expand)
+- **create** — create a new record
+- **getOne** — fetch a single record by id
+- **update** — update an existing record
+- **delete** — delete a record by id
 
-- **`id`** - Unique identifier (auto-generated)
-- **`created`** - Timestamp when record was created (auto-generated)
-- **`updated`** - Timestamp when record was last updated (auto-generated)
-
-<div class="mt-4 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>These base fields are configurable in the collection settings</div>
-
-</div>
+Same API in every framework; only the way you inject or import the service differs.
 
 </div>
 
@@ -702,28 +513,18 @@ Every PocketBase record has these **default fields**:
 layout: default
 ---
 
-# Step 5: Base Record Model (Interface)
+# Step 6: Start up your favorite frontend
 
 <div class="space-y-4 text-left">
 
-## Create Base Interface
+From the repo, open the folder for your chosen framework and start the dev server:
 
-### Create `src/models/base.model.ts`
+- **Angular:** `ng serve` or `npm start`
+- **React:** `npm start`
+- **Vue:** `npm run dev`
+- **Svelte:** `npm run dev`
 
-```typescript
-export interface BaseRecord {
-  id: string;        // Auto-generated unique identifier from PocketBase
-  created: string;   // Auto-generated timestamp when record was created
-  updated: string;   // Auto-generated timestamp when record was last updated
-}
-```
-
-<div class="mt-4 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>All your collection models can extend this base interface to get these fields automatically</div>
-
-</div>
+Once the app is running, open it in your browser.
 
 </div>
 
@@ -731,324 +532,17 @@ export interface BaseRecord {
 layout: default
 ---
 
-# Step 5: Create the Notes Model
+# Oh oh, we have to be logged in!
 
 <div class="space-y-4 text-left">
 
-## Define Your Note Type
+The app needs to know **who you are**. PocketBase uses an **AuthStore** for this:
 
-### Create `src/models/note.ts`
+- **AuthStore** holds the current auth state (logged-in user or nothing).
+- It exposes **login** (e.g. email/password or OAuth), **logout**, and a way to **check if the user is logged in**.
+- Your PocketBase client instance (`pb`) has `pb.authStore` — use it to sign in, clear the session, or read `pb.authStore.isValid` / `pb.authStore.model`.
 
-```typescript
-import { BaseRecord } from './base.model';
-
-export interface Note extends BaseRecord {
-  title: string;     // User-provided title field (required, max 200 chars)
-  content: string;   // User-provided content field (required)
-  user: string;      // Relation to users collection (user ID who owns this note)
-}
-```
-
-</div>
-
-<div class="mt-6 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>This matches the fields we created in PocketBase</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 6: Create Typed PocketBase Service
-
-<div class="space-y-6 text-left">
-
-## Why a Typed Service?
-
-PocketBase doesn't have built-in TypeScript types for your collections. A typed service wrapper gives you:
-
-- ✅ **Type safety** - Compile-time error checking
-- ✅ **IntelliSense** - Auto-completion for fields
-- ✅ **Better DX** - Replace `RecordModel` with your own types
-- ✅ **Refactoring** - Easy to update when schema changes
-
-</div>
-
----
-layout: default
----
-
-# Step 6: Create Typed PocketBase Service (Types)
-
-<div class="space-y-4 text-left">
-
-## Create Type Definitions
-
-In `src/services/pocketbase.service.ts`, create these types **next to** the PocketbaseService class:
-
-```typescript
-type ListOptions = { 
-  expand?: string; 
-  filter?: string; 
-  sort?: string 
-};
-
-type GetOptions = { 
-  expand?: string 
-};
-```
-
-<div class="mt-4 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>The `expand` option automatically resolves relation fields and includes the full related record(s) instead of just the ID. For example, expanding `user` on a note will return the complete user object instead of just the user ID string.</div>
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 6: Create Typed PocketBase Service (Implementation)
-
-<div class="text-center mb-8">
-
-## Create the PocketbaseService Class
-
-</div>
-
-<div class="grid grid-cols-2 gap-4 mt-8">
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### create&lt;T&gt;
-```typescript
-async create<T>(
-  collectionName: string, 
-  item: Partial<T>
-): Promise<T> {
-  const result = await pb
-    .collection(collectionName)
-    .create(item);
-  return result as T;
-}
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### update&lt;T&gt;
-```typescript
-async update<T extends BaseModel>(
-  collectionName: string, 
-  item: T
-): Promise<T> {
-  const result = await pb
-    .collection(collectionName)
-    .update(item.id, item);
-  return result as T;
-}
-```
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 6: Create Typed PocketBase Service (Implementation - Part 2)
-
-<div class="text-center mb-8">
-
-</div>
-
-<div class="grid grid-cols-2 gap-4 mt-8">
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### getAll&lt;T&gt;
-```typescript
-async getAll<T>(
-  collectionName: string, 
-  options?: ListOptions
-): Promise<T[]> {
-  const data = await pb
-    .collection(collectionName)
-    .getFullList(options);
-  return data as T[];
-}
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### getOne&lt;T&gt;
-```typescript
-async getOne<T>(
-  collectionName: string, 
-  id: string, 
-  options?: GetOptions
-): Promise<T> {
-  const data = await pb
-    .collection(collectionName)
-    .getOne(id, options);
-  return data as T;
-}
-```
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 6: Create Typed PocketBase Service (Implementation - Part 3)
-
-<div class="text-center mb-8">
-
-## Add the Delete Method
-
-</div>
-
-<div class="grid grid-cols-1 gap-4 mt-8 max-w-2xl mx-auto">
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### delete
-```typescript
-async delete(
-  collectionName: string, 
-  id: string
-): Promise<boolean> {
-  await pb
-    .collection(collectionName)
-    .delete(id);
-  return true;
-}
-```
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# Step 6: Create Typed PocketBase Service (Implementation - Part 4)
-
-<div class="text-center mb-8">
-
-## Complete the Service
-
-</div>
-
-<div class="text-left max-w-3xl mx-auto">
-
-```typescript
-import PocketBase, { BaseModel } from 'pocketbase';
-import { pb } from './pocketbase';
-
-// Add ListOptions and GetOptions types here
-
-export class PocketbaseService {
-  // Add all CRUD methods here
-}
-
-// Export a singleton instance
-export const pocketbaseService = new PocketbaseService();
-```
-
-</div>
-
----
-layout: default
----
-
-# Step 7: Using pocketbaseService
-
-<div class="grid grid-cols-2 gap-4 mt-8">
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### getAll&lt;T&gt;
-```typescript
-import { pocketbaseService } from './services/pocketbase.service';
-import { Note } from './models/note';
-
-const notes = await pocketbaseService.getAll<Note>('notes', {
-  sort: '-created',
-});
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### getOne&lt;T&gt;
-```typescript
-const note = await pocketbaseService.getOne<Note>('notes', 'note-id');
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### create&lt;T&gt;
-```typescript
-import { pb } from './services/pocketbase';
-
-const userId = pb.authStore.model?.id;
-const newNote = await pocketbaseService.create<Note>('notes', {
-  title: 'My Note',
-  content: 'Note content',
-  user: userId,
-});
-```
-
-</div>
-
-<div class="p-4 bg-gray-800 rounded text-left text-sm">
-
-### update&lt;T&gt;
-```typescript
-const updated = await pocketbaseService.update<Note>('notes', {
-  ...note,
-  title: 'Updated title',
-});
-```
-
-</div>
-
-</div>
-
----
-layout: default
----
-
-# But Wait, We Need to Be Logged In!
-
-<div class="space-y-4 text-left">
-
-PocketBase has an **"AuthStore"** for this.
-
-<div class="mt-6 p-4 bg-indigo-900 rounded flex gap-3">
-
-<div>💡</div>
-<div>The AuthStore manages authentication state and provides methods for login, logout, and checking authentication status</div>
-
-</div>
+Once you're logged in, the service methods (getAll, create, etc.) can use the auth token automatically.
 
 </div>
 
@@ -1063,9 +557,9 @@ layout: default
 ## Login
 
 ```typescript
-import { pb } from './services/pocketbase';
+import { pb } from "./services/pocketbase";
 
-await pb.collection('users').authWithPassword('email@example.com', 'password');
+await pb.collection("users").authWithPassword("email@example.com", "password");
 ```
 
 ## Logout
@@ -1124,44 +618,10 @@ layout: two-cols
 
 </div>
 
----
-layout: two-cols
----
+<div class="mt-6 p-4 bg-indigo-900 rounded flex gap-3">
 
-# Testing Your App
-
-<div class="space-y-4 text-left">
-
-1. **Start your dev server**
-   ```bash
-   npm run dev  # or ng serve, npm start, etc.
-   ```
-
-2. **Create a user in PocketBase dashboard**
-   - Go to Collections → users → Create new record
-
-3. **Login**
-   - Use the user's email and password you created in the previous step
-
-</div>
-
-::right::
-
-<div class="space-y-4 text-left mt-12">
-
-4. **Create a note**
-   - Fill in title and content
-   - Click create
-   - Saved to Pocketbase
-
-5. **Update a note**
-   - Click edit on a note
-   - Change the content
-   - Saved to Pocketbase
-
-6. **Delete a note**
-   - Click delete
-   - Note should disappear from Pocketbase 
+<div>💡</div>
+<div><strong>Stuck?</strong> Switch to branch <code>finished</code> to see a complete implementation.</div>
 
 </div>
 
@@ -1208,20 +668,20 @@ layout: default
 <div class="space-y-4 text-left">
 
 ```typescript
-import { pb } from './services/pocketbase';
+import { pb } from "./services/pocketbase";
 
 // Subscribe to all note changes
-const unsubscribe = pb.collection('notes').subscribe('*', (e) => {
-  console.log('Note changed:', e.action, e.record);
-  
-  if (e.action === 'create') {
+const unsubscribe = pb.collection("notes").subscribe("*", (e) => {
+  console.log("Note changed:", e.action, e.record);
+
+  if (e.action === "create") {
     // Add new note to your list
-  } else if (e.action === 'update') {
+  } else if (e.action === "update") {
     // Update note in your list
-  } else if (e.action === 'delete') {
+  } else if (e.action === "delete") {
     // Remove note from your list
   }
-  
+
   // Refresh your notes list
   loadNotes();
 });
@@ -1235,7 +695,7 @@ const unsubscribe = pb.collection('notes').subscribe('*', (e) => {
 <div class="mt-4 p-4 bg-indigo-900 rounded flex gap-3">
 
 <div>💡</div>
-<div>With real-time subscriptions, your UI updates automatically when data changes</div>
+<div><strong>Stuck?</strong> Switch to branch <code>realtime</code> to see a complete implementation.</div>
 
 </div>
 
@@ -1247,17 +707,18 @@ layout: two-cols
 
 <div class="space-y-4 text-left">
 
-✅ **PocketBase backend** hosted on PocketHost
+✅ **PocketBase backend** running locally (or hosted)
 
-✅ **Notes collection** with proper fields and rules
+✅ **Notes collection** with fields and rules
 
 ✅ **Authentication** (login/logout)
 
 ✅ **Full CRUD operations**
-   - Create notes
-   - Read/View notes
-   - Update notes
-   - Delete notes
+
+- Create notes
+- Read/View notes
+- Update notes
+- Delete notes
 
 </div>
 
@@ -1274,7 +735,7 @@ layout: two-cols
 <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center">
 
 <button @click="startConfetti" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-lg font-semibold cursor-pointer transition-colors">
-  🎉
+🎉
 </button>
 
 </div>
@@ -1490,8 +951,8 @@ layout: two-cols
 
 ## Your Instance
 
-- Admin Dashboard: Your PocketHost instance URL + `/_/`
-- API URL: Your PocketHost instance URL
+- Admin Dashboard: **http://127.0.0.1:8090/_/** (when running locally)
+- API URL: **http://127.0.0.1:8090**
 
 </div>
 
