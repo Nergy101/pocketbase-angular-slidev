@@ -1,5 +1,6 @@
 ---
-theme: default
+# theme: default
+theme: apple-basic
 background: https://source.unsplash.com/1920x1080/?code,technology
 class: text-center
 highlighter: shiki
@@ -12,6 +13,8 @@ drawings:
 transition: slide-left
 title: PocketBase Workshop
 mdc: true
+addons:
+  - excalidraw
 ---
 
 # PocketBase Workshop
@@ -29,7 +32,7 @@ Follow along and build a working app in real-time!
 ---
 layout: default
 ---
-
+ 
 # What is PocketBase?
 
 <div class="space-y-6 text-left">
@@ -63,7 +66,7 @@ layout: default
 ---
 layout: default
 ---
-
+  
 # Other BaaS Offerings
 
 <div class="space-y-6 text-left">
@@ -82,7 +85,7 @@ PocketBase isn't the only Backend-as-a-Service option. You might also consider:
 ---
 layout: two-cols
 ---
-
+ 
 # Why PocketBase?
 
 <div class="space-y-4 text-left">

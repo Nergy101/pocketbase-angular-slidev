@@ -38,3 +38,9 @@ Thumbs.db
 # Temporary files
 *.tmp
 .cache
+
+# Agent tool configs
+.agent/
+.agents/
+.cursor/
+.goose/
